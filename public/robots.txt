@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tamers2004.github.io/Musahit_Tamer_Web/sitemap.xml
