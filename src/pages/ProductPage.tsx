@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Check, ChevronLeft } from "lucide-react";
 import { getProduct, products } from "../data/products";
-import ProductVisual from "../components/mockups/ProductVisual";
+import AbstractVisual from "../components/visuals/AbstractVisual";
 import Container from "../components/ui/Container";
 import Reveal from "../components/animations/Reveal";
 import { Stagger, StaggerItem } from "../components/animations/Stagger";
@@ -94,7 +94,7 @@ export default function ProductPage() {
                   product.accent.soft,
                 )}
               />
-              <ProductVisual slug={product.slug} />
+              <AbstractVisual slug={product.slug} />
             </Reveal>
           </div>
         </Container>

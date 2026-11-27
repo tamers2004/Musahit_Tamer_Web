@@ -1,6 +1,6 @@
 import { ArrowLeft, Check } from "lucide-react";
 import type { Product } from "../../data/products";
-import ProductVisual from "../mockups/ProductVisual";
+import AbstractVisual from "../visuals/AbstractVisual";
 import Reveal from "../animations/Reveal";
 import { ButtonLink } from "../ui/Button";
 import { cn } from "../../lib/utils";
@@ -81,7 +81,7 @@ export default function ProductShowcase({
             product.accent.soft,
           )}
         />
-        <ProductVisual slug={product.slug} />
+        <AbstractVisual slug={product.slug} />
       </Reveal>
     </article>
   );

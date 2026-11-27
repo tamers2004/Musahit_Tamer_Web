@@ -1,8 +1,8 @@
-import { ArrowLeft, CheckCircle2, Package, Sparkles } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Sparkles } from "lucide-react";
 import Container from "../ui/Container";
 import Reveal from "../animations/Reveal";
 import { ButtonLink } from "../ui/Button";
-import DashboardMockup from "../mockups/DashboardMockup";
+import AbstractVisual from "../visuals/AbstractVisual";
 
 const highlights = [
   "ניהול כרטיסי עבודה",
@@ -77,33 +77,7 @@ export default function Hero() {
           <Reveal delay={0.15} y={32} className="relative">
             <div className="relative mx-auto max-w-xl lg:max-w-none">
               <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-brand-100/70 via-white to-sky-100/60 blur-2xl" />
-
-              <DashboardMockup className="lg:-rotate-1" />
-
-              <div className="absolute -right-2 -top-6 hidden items-center gap-2 rounded-2xl border border-line bg-white/95 px-3.5 py-2.5 shadow-card backdrop-blur sm:flex lg:-right-6">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-emerald-100 text-emerald-600">
-                  <CheckCircle2 className="h-4 w-4" />
-                </span>
-                <div>
-                  <p className="text-[11px] font-bold text-ink">כרטיס עבודה נפתח</p>
-                  <p className="text-[10px] text-ink-faint">עודכן לפני רגע</p>
-                </div>
-              </div>
-
-              <div className="absolute -bottom-6 -left-2 hidden items-center gap-2 rounded-2xl border border-line bg-white/95 px-3.5 py-2.5 shadow-card backdrop-blur sm:flex lg:-left-6">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-100 text-brand-600">
-                  <Package className="h-4 w-4" />
-                </span>
-                <div>
-                  <p className="text-[11px] font-bold text-ink">המלאי עודכן</p>
-                  <p className="text-[10px] text-ink-faint">7 פריטים נוספו</p>
-                </div>
-              </div>
-
-              <div className="absolute -left-4 top-1/3 hidden animate-float rounded-2xl border border-line bg-white/95 px-3 py-2 text-center shadow-card backdrop-blur lg:block">
-                <p className="font-display text-lg font-extrabold text-brand-700">98%</p>
-                <p className="text-[9px] text-ink-faint">שביעות רצון</p>
-              </div>
+              <AbstractVisual slug="musachit" className="lg:-rotate-1" />
             </div>
           </Reveal>
         </div>
