@@ -1,12 +1,13 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Check, ChevronLeft } from "lucide-react";
 import { getProduct, products } from "../data/products";
-import AbstractVisual from "../components/visuals/AbstractVisual";
+import { photos } from "../data/photos";
 import Container from "../components/ui/Container";
 import Reveal from "../components/animations/Reveal";
 import { Stagger, StaggerItem } from "../components/animations/Stagger";
 import { ButtonLink } from "../components/ui/Button";
 import { Section } from "../components/ui/Section";
+import Photo from "../components/ui/Photo";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import NotFound from "./NotFound";
 import { cn } from "../lib/utils";
@@ -30,18 +31,8 @@ export default function ProductPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden pb-16 pt-32 sm:pt-36 lg:pb-20">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-grid bg-grid-fade opacity-60" />
-          <div
-            className={cn(
-              "absolute -top-40 left-1/3 h-[30rem] w-[30rem] rounded-full opacity-70 blur-3xl",
-              product.accent.soft,
-            )}
-          />
-        </div>
-
-        <Container className="relative">
+      <section className="pb-16 pt-32 sm:pt-36 lg:pb-20">
+        <Container>
           <nav
             aria-label="מיקום בעץ האתר"
             className="flex flex-wrap items-center gap-1.5 text-sm text-ink-muted"
@@ -87,27 +78,25 @@ export default function ProductPage() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.12} y={30} className="relative">
-              <div
-                className={cn(
-                  "absolute -inset-5 -z-10 rounded-[2.75rem] opacity-70 blur-2xl",
-                  product.accent.soft,
-                )}
-              />
-              <AbstractVisual slug={product.slug} />
+            <Reveal delay={0.12} y={30}>
+              <div className="photo-frame">
+                <Photo {...product.image} className="aspect-[4/3]" />
+              </div>
             </Reveal>
           </div>
         </Container>
       </section>
 
       <Section className="border-y border-line bg-surface-soft/70">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal>
             <span className="eyebrow">יכולות מרכזיות</span>
             <h2 className="heading-md mt-4">מה אפשר לעשות עם {product.shortName}</h2>
-            <p className="body-md mt-3">
-              {product.description}
-            </p>
+            <p className="body-md mt-3">{product.description}</p>
+
+            <div className="photo-frame mt-8">
+              <Photo {...product.secondaryImage} className="aspect-[4/3]" />
+            </div>
           </Reveal>
 
           <Stagger className="grid gap-3 sm:grid-cols-2">
@@ -162,23 +151,31 @@ export default function ProductPage() {
 
       <Section className="pt-0">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 px-6 py-12 text-white sm:px-10">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-20">
-              <div className="absolute inset-0 bg-grid" />
-            </div>
-            <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div>
-                <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
-                  רוצים לראות את {product.shortName} בפעולה?
-                </h2>
-                <p className="mt-2 max-w-xl text-brand-100">
-                  נתאם הדגמה קצרה ומותאמת לעסק שלכם — בלי התחייבות.
-                </p>
+          <div className="relative overflow-hidden rounded-[2rem] bg-brand-900 shadow-float">
+            <Photo
+              {...photos.workshopWide}
+              className="absolute inset-0"
+              imgClassName="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-l from-brand-900 via-brand-900/90 to-brand-800/70"
+            />
+            <div className="relative px-6 py-12 text-white sm:px-10">
+              <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                  <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
+                    רוצים לראות את {product.shortName} בפעולה?
+                  </h2>
+                  <p className="mt-2 max-w-xl text-brand-100">
+                    נתאם הדגמה קצרה ומותאמת לעסק שלכם — בלי התחייבות.
+                  </p>
+                </div>
+                <ButtonLink to="/#contact" variant="secondary" size="lg">
+                  לתיאום הדגמה
+                  <ArrowLeft className="h-4 w-4" />
+                </ButtonLink>
               </div>
-              <ButtonLink to="/#contact" variant="secondary" size="lg">
-                לתיאום הדגמה
-                <ArrowLeft className="h-4 w-4" />
-              </ButtonLink>
             </div>
           </div>
         </Reveal>
@@ -193,25 +190,32 @@ export default function ProductPage() {
             <Reveal key={item.slug}>
               <Link
                 to={`/products/${item.slug}`}
-                className="card card-hover group flex h-full flex-col p-6"
+                className="card card-hover group flex h-full flex-col overflow-hidden"
               >
-                <span
-                  className={cn(
-                    "inline-flex w-fit rounded-full px-2.5 py-1 text-[11px] font-bold",
-                    item.accent.soft,
-                    item.accent.text,
-                  )}
-                >
-                  {item.category}
-                </span>
-                <h3 className="mt-3 text-base font-bold text-ink">{item.name}</h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-ink-muted">
-                  {item.tagline}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700">
-                  לפרטים
-                  <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-                </span>
+                <Photo
+                  {...item.image}
+                  className="aspect-[16/10]"
+                  imgClassName="transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="flex flex-1 flex-col p-6">
+                  <span
+                    className={cn(
+                      "inline-flex w-fit rounded-full px-2.5 py-1 text-[11px] font-bold",
+                      item.accent.soft,
+                      item.accent.text,
+                    )}
+                  >
+                    {item.category}
+                  </span>
+                  <h3 className="mt-3 text-base font-bold text-ink">{item.name}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-ink-muted">
+                    {item.tagline}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700">
+                    לפרטים
+                    <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+                  </span>
+                </div>
               </Link>
             </Reveal>
           ))}

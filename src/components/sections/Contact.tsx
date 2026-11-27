@@ -11,8 +11,10 @@ import { Section } from "../ui/Section";
 import Reveal from "../animations/Reveal";
 import { Button } from "../ui/Button";
 import { products } from "../../data/products";
+import { photos } from "../../data/photos";
 import { site } from "../../data/site";
 import { cn } from "../../lib/utils";
+import Photo from "../ui/Photo";
 
 interface FormState {
   fullName: string;
@@ -104,57 +106,60 @@ export default function Contact() {
           <h2 className="heading-lg mt-5">
             בואו נדבר
             <br />
-            <span className="text-gradient">על העסק שלכם.</span>
+            <span className="text-brand-600">על העסק שלכם.</span>
           </h2>
           <p className="body-lg mt-5">
             נשמח להכיר את הצרכים שלכם ולהציג לכם כיצד הפתרונות שלנו יכולים לייעל
             את העבודה.
           </p>
 
-          <div className="mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 to-brand-700 p-6 text-white shadow-card sm:p-8">
-            <p className="text-sm font-semibold text-brand-100">פרטי התקשרות</p>
-            <p className="mt-2 font-display text-xl font-extrabold">
-              {site.legalName}
-            </p>
+          <div className="mt-8 overflow-hidden rounded-3xl border border-line bg-white shadow-soft">
+            <Photo {...photos.reception} className="aspect-[4/3]" />
+            <div className="p-6 sm:p-8">
+              <p className="text-sm font-semibold text-brand-700">פרטי התקשרות</p>
+              <p className="mt-2 font-display text-xl font-extrabold text-ink">
+                {site.legalName}
+              </p>
 
-            <ul className="mt-6 space-y-4 text-sm">
-              <li>
-                <a
-                  href={site.phoneHref}
-                  className="flex items-center gap-3 text-brand-50 transition-colors hover:text-white"
-                >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10">
-                    <Phone className="h-4 w-4" />
+              <ul className="mt-6 space-y-4 text-sm">
+                <li>
+                  <a
+                    href={site.phoneHref}
+                    className="flex items-center gap-3 text-ink-muted transition-colors hover:text-brand-700"
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                      <Phone className="h-4 w-4" />
+                    </span>
+                    <span dir="ltr" className="font-semibold">
+                      {site.phone}
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={site.emailHref}
+                    className="flex items-center gap-3 text-ink-muted transition-colors hover:text-brand-700"
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                      <Mail className="h-4 w-4" />
+                    </span>
+                    <span dir="ltr">{site.email}</span>
+                  </a>
+                </li>
+                <li className="flex items-start gap-3 text-ink-muted">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                    <MapPin className="h-4 w-4" />
                   </span>
-                  <span dir="ltr" className="font-semibold">
-                    {site.phone}
+                  <span className="leading-6">{site.address}</span>
+                </li>
+                <li className="flex items-center gap-3 text-ink-muted">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                    <Clock className="h-4 w-4" />
                   </span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.emailHref}
-                  className="flex items-center gap-3 text-brand-50 transition-colors hover:text-white"
-                >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10">
-                    <Mail className="h-4 w-4" />
-                  </span>
-                  <span dir="ltr">{site.email}</span>
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-brand-50">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10">
-                  <MapPin className="h-4 w-4" />
-                </span>
-                <span className="leading-6">{site.address}</span>
-              </li>
-              <li className="flex items-center gap-3 text-brand-50">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10">
-                  <Clock className="h-4 w-4" />
-                </span>
-                <span>{site.hours}</span>
-              </li>
-            </ul>
+                  <span>{site.hours}</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </Reveal>
 

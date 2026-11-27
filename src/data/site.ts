@@ -1,3 +1,5 @@
+import { photos } from "./photos";
+
 export const site = {
   name: "אייל פתרונות תוכנה",
   legalName: "אייל פתרונות תוכנה בע״מ",
@@ -124,6 +126,7 @@ export const updates = [
     description:
       "שיפורים בניהול חלפים ובקרת מלאי, עם התראות ברורות יותר על חוסרים.",
     tag: "מוסכית 2020",
+    image: photos.carUnderside,
   },
   {
     date: "2026-10-22",
@@ -132,6 +135,7 @@ export const updates = [
     description:
       "תהליך סליקה נוח ומסודר יותר באמצעות Cardcom, ישירות מתוך המערכת.",
     tag: "תשלומים",
+    image: photos.salesCustomer,
   },
   {
     date: "2026-09-14",
@@ -140,6 +144,7 @@ export const updates = [
     description:
       "תצוגת דוחות ברורה יותר, עם דגש על בקרה תפעולית יומיומית.",
     tag: "דוחות",
+    image: photos.engineerOffice,
   },
 ] as const;
 

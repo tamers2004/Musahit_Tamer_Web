@@ -1,8 +1,8 @@
 import { ArrowLeft, Check } from "lucide-react";
 import type { Product } from "../../data/products";
-import AbstractVisual from "../visuals/AbstractVisual";
 import Reveal from "../animations/Reveal";
 import { ButtonLink } from "../ui/Button";
+import Photo from "../ui/Photo";
 import { cn } from "../../lib/utils";
 
 interface ProductShowcaseProps {
@@ -75,13 +75,9 @@ export default function ProductShowcase({
         y={30}
         className={cn("relative", reverse && "lg:order-1")}
       >
-        <div
-          className={cn(
-            "absolute -inset-5 -z-10 rounded-[2.75rem] opacity-70 blur-2xl",
-            product.accent.soft,
-          )}
-        />
-        <AbstractVisual slug={product.slug} />
+        <div className="photo-frame">
+          <Photo {...product.image} className="aspect-[4/3]" />
+        </div>
       </Reveal>
     </article>
   );

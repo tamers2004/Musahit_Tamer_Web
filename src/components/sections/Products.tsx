@@ -11,7 +11,7 @@ export default function Products() {
           <>
             פתרונות שמנהלים את העבודה.
             <br />
-            <span className="text-gradient">במקום אחד.</span>
+            <span className="text-brand-600">במקום אחד.</span>
           </>
         }
         description="כל מוצר נבנה סביב תהליך עבודה אמיתי — עם ממשק ברור, יכולות מתאימות ונתונים שמרכזים את כל מה שצריך כדי לקבל החלטות נכון."

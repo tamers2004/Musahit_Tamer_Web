@@ -16,6 +16,8 @@ import { Section, SectionHeading } from "../ui/Section";
 import { Stagger, StaggerItem } from "../animations/Stagger";
 import Reveal from "../animations/Reveal";
 import { ButtonLink } from "../ui/Button";
+import Photo from "../ui/Photo";
+import { photos, type PhotoAsset } from "../../data/photos";
 import { integrations, services } from "../../data/site";
 
 const icons: Record<string, ComponentType<{ className?: string }>> = {
@@ -35,6 +37,28 @@ const integrationIcons: ComponentType<{ className?: string }>[] = [
   Building2,
 ];
 
+const supportPhotos: {
+  photo: PhotoAsset;
+  icon: ComponentType<{ className?: string }>;
+  label: string;
+}[] = [
+  {
+    photo: photos.engineerOffice,
+    icon: Headphones,
+    label: "מרכז תמיכה Help Desk",
+  },
+  {
+    photo: photos.laptopInCar,
+    icon: Monitor,
+    label: "שליטה מרחוק",
+  },
+  {
+    photo: photos.diagnosticTool,
+    icon: GraduationCap,
+    label: "הדרכות והטמעה",
+  },
+];
+
 export default function Services() {
   return (
     <Section id="services" className="bg-surface-soft/70">
@@ -45,13 +69,35 @@ export default function Services() {
           <>
             הטכנולוגיה שלנו.
             <br />
-            <span className="text-gradient">האנשים שלנו לצדכם.</span>
+            <span className="text-brand-600">האנשים שלנו לצדכם.</span>
           </>
         }
         description="מערכת טובה מתחילה בהטמעה נכונה וממשיכה בתמיכה זמינה. אנחנו מלווים אתכם בכל שלב, עם צוות שמכיר את המוצרים לעומק."
       />
 
-      <Stagger className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <Reveal className="mt-12">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {supportPhotos.map((item) => {
+            const Icon = item.icon;
+            return (
+              <figure
+                key={item.label}
+                className="overflow-hidden rounded-3xl border border-line bg-white shadow-soft"
+              >
+                <Photo {...item.photo} className="aspect-[4/3]" />
+                <figcaption className="flex items-center gap-2.5 p-4 text-sm font-bold text-ink">
+                  <span className="grid h-8 w-8 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  {item.label}
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </Reveal>
+
+      <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => {
           const Icon = icons[service.icon] ?? Headphones;
           return (

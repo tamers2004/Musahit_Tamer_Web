@@ -1,8 +1,9 @@
-import { ArrowLeft, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowLeft, Car, CheckCircle2 } from "lucide-react";
 import Container from "../ui/Container";
 import Reveal from "../animations/Reveal";
 import { ButtonLink } from "../ui/Button";
-import AbstractVisual from "../visuals/AbstractVisual";
+import Photo from "../ui/Photo";
+import { photos } from "../../data/photos";
 
 const highlights = [
   "ניהול כרטיסי עבודה",
@@ -14,19 +15,12 @@ const highlights = [
 export default function Hero() {
   return (
     <section className="relative overflow-hidden pb-16 pt-32 sm:pt-36 lg:pb-24 lg:pt-40">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-grid bg-grid-fade opacity-70" />
-        <div className="absolute -top-48 right-1/4 h-[34rem] w-[34rem] rounded-full bg-brand-100/60 blur-3xl" />
-        <div className="absolute top-24 -left-32 h-[26rem] w-[26rem] rounded-full bg-sky-100/70 blur-3xl" />
-        <div className="absolute bottom-0 left-1/3 h-40 w-[30rem] rounded-full bg-white/80 blur-3xl" />
-      </div>
-
-      <Container className="relative">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+      <Container>
+        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
           <div>
             <Reveal>
               <span className="eyebrow">
-                <Sparkles className="h-3.5 w-3.5 text-brand-500" />
+                <Car className="h-3.5 w-3.5 text-brand-500" />
                 פלטפורמה חכמה לניהול עולם הרכב
               </span>
             </Reveal>
@@ -35,7 +29,7 @@ export default function Hero() {
               <h1 className="heading-xl mt-6">
                 מנהלים את עולם הרכב.
                 <br />
-                <span className="text-gradient">בצורה חכמה יותר.</span>
+                <span className="text-brand-600">בצורה חכמה יותר.</span>
               </h1>
             </Reveal>
 
@@ -76,8 +70,28 @@ export default function Hero() {
 
           <Reveal delay={0.15} y={32} className="relative">
             <div className="relative mx-auto max-w-xl lg:max-w-none">
-              <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-brand-100/70 via-white to-sky-100/60 blur-2xl" />
-              <AbstractVisual slug="musachit" className="lg:-rotate-1" />
+              <div className="photo-frame">
+                <Photo
+                  {...photos.heroGarage}
+                  srcSet={`${photos.heroGarageSmall.src} 960w, ${photos.heroGarage.src} 1920w`}
+                  sizes="(min-width: 1024px) 46vw, 100vw"
+                  priority
+                  className="aspect-[4/3]"
+                />
+              </div>
+
+              <div className="absolute -bottom-6 -left-4 hidden w-44 overflow-hidden rounded-3xl border-4 border-white bg-white shadow-card sm:block">
+                <Photo {...photos.mechanicTablet} className="aspect-[3/4]" />
+              </div>
+
+              <div className="absolute -top-4 right-4 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-card backdrop-blur">
+                <p className="font-display text-2xl font-extrabold text-brand-700">
+                  25+
+                </p>
+                <p className="text-xs font-semibold text-ink-muted">
+                  שנות ניסיון
+                </p>
+              </div>
             </div>
           </Reveal>
         </div>

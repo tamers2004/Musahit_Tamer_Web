@@ -1,3 +1,5 @@
+import { photos, type PhotoAsset } from "./photos";
+
 export type ProductSlug = "musachit" | "inspection" | "ofek" | "smsender";
 
 export interface Product {
@@ -10,6 +12,8 @@ export interface Product {
   longDescription: string;
   features: string[];
   benefits: { title: string; description: string }[];
+  image: PhotoAsset;
+  secondaryImage: PhotoAsset;
   accent: {
     from: string;
     to: string;
@@ -55,6 +59,8 @@ export const products: Product[] = [
         description: "בקרת חלפים והתראות שמצמצמות חוסרים ועיכובים.",
       },
     ],
+    image: photos.mechanicsWorking,
+    secondaryImage: photos.diagnosticTablet,
     accent: {
       from: "from-brand-500",
       to: "to-brand-800",
@@ -94,6 +100,8 @@ export const products: Product[] = [
         description: "חישוב ציונים וריכוז ממצאים מתבצעים אוטומטית.",
       },
     ],
+    image: photos.inspectionLift,
+    secondaryImage: photos.mechanicUnderCar,
     accent: {
       from: "from-sky-500",
       to: "to-cyan-700",
@@ -133,6 +141,8 @@ export const products: Product[] = [
         description: "דוחות שמסייעים לקבל החלטות מתוך נתונים.",
       },
     ],
+    image: photos.showroomConsult,
+    secondaryImage: photos.salesCustomer,
     accent: {
       from: "from-indigo-500",
       to: "to-violet-700",
@@ -172,6 +182,8 @@ export const products: Product[] = [
         description: "לקוחות מעודכנים ומרגישים שהעסק איתם.",
       },
     ],
+    image: photos.mechanicTablet,
+    secondaryImage: photos.laptopInCar,
     accent: {
       from: "from-emerald-500",
       to: "to-teal-700",

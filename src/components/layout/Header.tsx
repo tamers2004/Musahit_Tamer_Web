@@ -93,13 +93,6 @@ export default function Header() {
                               to={`/products/${product.slug}`}
                               className="group flex items-start gap-3 rounded-2xl p-3 transition-colors hover:bg-surface-soft"
                             >
-                              <span
-                                className={cn(
-                                  "mt-0.5 h-9 w-1.5 shrink-0 rounded-full bg-gradient-to-b",
-                                  product.accent.from,
-                                  product.accent.to,
-                                )}
-                              />
                               <span className="flex-1">
                                 <span className="flex items-center justify-between gap-2">
                                   <span className="text-sm font-bold text-ink">
@@ -181,13 +174,6 @@ export default function Header() {
                     to={`/products/${product.slug}`}
                     className="flex items-center gap-3 rounded-2xl px-4 py-2.5 transition-colors hover:bg-surface-soft"
                   >
-                    <span
-                      className={cn(
-                        "h-7 w-1.5 rounded-full bg-gradient-to-b",
-                        product.accent.from,
-                        product.accent.to,
-                      )}
-                    />
                     <span className="text-sm font-semibold text-ink">
                       {product.name}
                     </span>
